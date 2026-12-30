@@ -20,10 +20,6 @@ namespace F382.GammaQuarterMeasure
 open scoped ENNReal
 open F382.CurvePeriods
 
-/-- Verbatim `Constant7b.C7b` (`OptimizationConstants/7b.lean`). -/
-noncomputable def C7b : ℝ≥0∞ :=
-  irrationalityExponent (Real.Gamma (1 / 4))
-
 /-- The q = 4 bound in Sean Litsey, Hexagon 2612.01831v1. -/
 theorem c7b_le_eight
     (hCurve : F382.Upstream.CurvePeriodIrrationalityExponentStatement) :

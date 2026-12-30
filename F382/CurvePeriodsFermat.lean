@@ -62,7 +62,11 @@ private noncomputable def submersiveFermat (m : ℕ) (hm : 0 < m) :
     have hu : IsUnit (m : AFermat m) := by
       simpa only [map_natCast] using
         IsUnit.map (algebraMap ℚ̄ (AFermat m)) (isUnit_iff_ne_zero.mpr hm_ne)
-    exact hu.mul ((IsUnit.of_mul_eq_one _ hYZ).pow m)
+    have hZY : Ideal.Quotient.mk (IFermat m) (MvPolynomial.X 2) *
+        Ideal.Quotient.mk (IFermat m) (MvPolynomial.X 1) = 1 := by
+      rw [← map_mul, mul_comm, map_mul]; exact hYZ
+    exact hu.mul ((show IsUnit (Ideal.Quotient.mk (IFermat m) (MvPolynomial.X 1)) from
+      ⟨⟨_, _, hYZ, hZY⟩, rfl⟩).pow m)
 
 private lemma evalFermat_aux (m : ℕ) (hm : 0 < m) (s : ℝ) (hs : 0 < 1 - (1 / 2 : ℝ) * s ^ m) :
     let x := (alphaFermat m * s : ℂ)

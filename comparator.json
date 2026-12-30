@@ -1,17 +1,16 @@
 {
-  "name": "gamma-quarter-irrationality-exponent-lean",
-  "toolchain": "leanprover/lean4:v4.34.1",
-  "target_module": "Audit",
-  "declarations": [
-    "Audit.c7b_le_eight",
-    "Audit.c7b_upper_bound_improved",
-    "Audit.gamma_one_div_three_le_six",
-    "Audit.irrationalityExponent_of_algebraic",
-    "F382.PeriodComparison.compare_period"
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "F382.GammaQuarterMeasure.c7b_le_eight",
+    "F382.GammaQuarterMeasure.c7b_upper_bound_improved_of_curvePeriod",
+    "F382.GammaQuarterMeasure.irrationalityExponent_gamma_one_div_three_le_six",
+    "F382.GammaQuarterMeasure.irrationalityExponent_of_algebraic_of_curvePeriod"
   ],
-  "allowed_axioms": [
+  "definition_names": [],
+  "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

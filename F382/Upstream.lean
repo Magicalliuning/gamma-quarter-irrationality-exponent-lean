@@ -9,6 +9,10 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!
 # Pinned `openai/math` F382 statement signatures
@@ -57,3 +61,17 @@ def CurvePeriodIrrationalityExponentStatement : Prop :=
       ξ ≠ m / n ∧ |ξ - m / n| < n ^ (-w)), (w : EReal)) = 2
 
 end F382.Upstream
+
+namespace F382.GammaQuarterMeasure
+
+open scoped ENNReal NNReal
+
+/-- Verbatim `Constant7a.irrationalityExponent` (`OptimizationConstants/7a.lean`). -/
+noncomputable def irrationalityExponent (x : ℝ) : ℝ≥0∞ :=
+  sSup ((↑) '' {p : ℝ≥0 | LiouvilleWith p x})
+
+/-- Verbatim `Constant7b.C7b` (`OptimizationConstants/7b.lean`). -/
+noncomputable def C7b : ℝ≥0∞ :=
+  irrationalityExponent (Real.Gamma (1 / 4))
+
+end F382.GammaQuarterMeasure

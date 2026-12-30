@@ -16,10 +16,6 @@ open Filter IntermediateField
 
 local notation "ℚ̄" => algebraicClosure ℚ ℂ
 
-/-- Verbatim `Constant7a.irrationalityExponent` (`OptimizationConstants/7a.lean`). -/
-noncomputable def irrationalityExponent (x : ℝ) : ℝ≥0∞ :=
-  sSup ((↑) '' {p : ℝ≥0 | LiouvilleWith p x})
-
 /-- Any real number in `curvePeriodField` has `irrationalityExponent ≤ 2`. -/
 theorem irrationalityExponent_le_two_of_mem_curvePeriodField
     (hCurve : F382.Upstream.CurvePeriodIrrationalityExponentStatement)
