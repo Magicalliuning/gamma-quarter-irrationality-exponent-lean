@@ -1,0 +1,14 @@
+This repository contains original Lean 4 code by Magicalliuning (Apache-2.0) together with:
+
+1. Verbatim target statement definitions from `google-deepmind/formal-conjectures`
+   (`FormalConjectures/OptimizationConstants/7b.lean` & `7a.lean`), Apache-2.0.
+2. Verbatim upstream definitions `iteratedIntegral`, `curvePeriodField`, and
+   `CurvePeriodIrrationalityExponentStatement` matching
+   `OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent` in `openai/math`
+   commit `0a7d702ba75db81ba09de7600adeefcd637588c1` (independently verified at
+   https://math.mit.edu/~drew/leopoldt/).
+
+Prior mathematical work acknowledged:
+- Sean Litsey, "Irrationality exponents of Gamma values at rational points"
+  (Hexagon 2612.01831v1), establishing the general bound μ(Γ(p/q)) ≤ 2q for rational arguments.
+- PALOMAR-2026-12-16-000008 (earlier Lean 4 upper bound μ(Γ(1/4)) ≤ 6.76 × 10^20).
